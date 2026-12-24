@@ -1,0 +1,15 @@
+/* Navigation */
+.site-header { position: sticky; z-index: 30; top: 0; background: rgba(248,247,243,.94); backdrop-filter: blur(16px); }
+.nav-shell { position: relative; display: flex; height: 74px; align-items: center; justify-content: space-between; }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--brown-dark); font-size: 13px; font-weight: 700; letter-spacing: .18em; white-space: nowrap; }
+.brand-mark { position: relative; display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid #b8aa98; border-radius: 50%; }
+.brand-mark::before { position: absolute; width: 10px; height: 10px; border-top: 1px solid var(--brown); border-left: 1px solid var(--brown); content: ''; transform: translateY(2px) rotate(45deg); }
+.brand-mark span { position: absolute; top: 12px; width: 8px; height: 7px; border: 1px solid var(--brown); border-top: 0; }
+.main-nav { display: flex; align-items: center; gap: 34px; margin-left: 65px; }
+.main-nav a { color: #6d655d; font-size: 11px; transition: color .2s; }
+.main-nav a:hover { color: var(--brown-dark); }
+.nav-actions { display: flex; align-items: center; gap: 22px; }
+.nav-favorites { display: inline-flex; align-items: center; gap: 8px; color: #5f554c; font-size: 11px; }
+.nav-favorites b { display: grid; width: 18px; height: 18px; place-items: center; border-radius: 50%; color: #fff; background: var(--brown); font-size: 9px; }
+.menu-toggle { display: none; }
+

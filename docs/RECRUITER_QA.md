@@ -8,11 +8,11 @@ NESTORA is a responsive real-estate discovery front page built with React and Vi
 
 ### How does search work?
 
-The app reads supported terms from the search phrase and filters the local listing array. It understands sample locations, bedrooms, property types, price ceilings and selected amenities. The current search uses JavaScript rules and does not call an AI model.
+The app reads supported terms from the search phrase and filters the local listing array. It understands sample locations, bedrooms, property types, price ceilings and selected amenities. Search uses JavaScript rules and has no AI service connected.
 
 ### How are favourites saved?
 
-React updates the heart state immediately and stores property IDs in browser localStorage. The app restores those IDs on reload. They remain in that browser.
+React updates the heart state immediately and stores property IDs in browser localStorage. The app restores those IDs on reload. The Saved link shows the shortlist.
 
 ### How is EMI calculated?
 
@@ -20,11 +20,11 @@ The widget converts the annual interest rate to a monthly rate and the loan tenu
 
 ### Why use React and Vite?
 
-React keeps the page sections and interactive state manageable. Vite runs a local development server and produces the build bundle.
+React keeps page sections and interactive state manageable. Vite runs a local development server and produces the production bundle.
 
 ### How does the page support mobile users?
 
-CSS breakpoints stack the layout, resize cards and expose a mobile menu. The app also checks the reduced-motion preference before starting GSAP animations.
+CSS breakpoints stack the layout, resize cards and expose a mobile menu. The page checks the reduced-motion preference before starting GSAP animations.
 
 ### What would you build next?
 
