@@ -24,7 +24,7 @@ export function Hero({ filters, onChange, onSearch }) {
       <div className="hero-photo" aria-hidden="true"><img src={heroImage} alt="" /></div>
       <div className="hero-inner container">
         <div className="hero-copy">
-          <h1>Find a place<br />that feels like <span>home.</span></h1>
+          <h1>Find a place<br />{' '}that feels like <span>home.</span></h1>
           <p>Discover, compare and explore the best properties<br className="desktop-break" /> with the power of smart search.</p>
         </div>
         <form className="hero-search" onSubmit={(event) => { event.preventDefault(); onSearch(filters); }}>
