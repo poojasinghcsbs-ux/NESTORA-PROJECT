@@ -6,8 +6,8 @@
 .site-header { position: absolute; z-index: 20; top: 39px; right: 0; left: 0; }
 .nav-shell {
   display: flex; width: min(800px, calc(100% - 64px)); min-height: 47px; align-items: center; justify-content: space-between;
-  gap: 22px; margin: auto; border: 1px solid rgba(255,245,232,.24); border-radius: 999px; padding: 5px 8px 5px 17px;
-  color: #fff8f0; background: rgba(19,23,23,.48); box-shadow: 0 7px 22px rgba(0,0,0,.16); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  gap: 22px; margin: auto; border: 1px solid rgba(255,245,232,.22); border-radius: 999px; padding: 5px 8px 5px 17px;
+  color: #fff8f0; background: rgba(50,36,28,.58); box-shadow: 0 7px 22px rgba(48,30,20,.19); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
 }
 .brand { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 7px; color: inherit; font-family: var(--serif); font-size: 21px; font-weight: 700; letter-spacing: -.045em; }
 .brand svg { flex: 0 0 auto; }

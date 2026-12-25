@@ -1,6 +1,6 @@
 # NESTORA
 
-A responsive real-estate discovery homepage built with React, Vite, CSS, Lucide React and GSAP. The design uses a full-width property photograph with a dark overlay and translucent navigation.
+A responsive real-estate discovery homepage built with React, Vite, CSS, Lucide React and GSAP. The design uses a warm interior hero and dark glass navigation.
 
 ## Run locally
 

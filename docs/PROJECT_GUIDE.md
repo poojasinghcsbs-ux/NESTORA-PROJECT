@@ -2,7 +2,7 @@
 
 ## Purpose
 
-NESTORA is a single-page real-estate discovery experience. Visitors can explore illustrative homes, narrow results, save a shortlist and use planning tools. The hero uses a full-width property photograph, a dark overlay, white text and translucent navigation and search controls. The sections below retain warm colours and serif headings.
+NESTORA is a single-page real-estate discovery experience. Visitors can explore illustrative homes, narrow results, save a shortlist and use planning tools. The design uses warm colours, serif headings and a dark translucent navigation bar.
 
 ## Technology
 
