@@ -13,6 +13,7 @@ NESTORA is a single-page real-estate discovery experience. Visitors can explore 
 | JavaScript | Filters sample listings and calculates EMI. |
 | CSS | Styles the page and adapts it to desktop and mobile. |
 | Lucide React | Supplies interface icons. |
+| Anime.js | Splits the hero heading into words for a short animation, with an accessible text clone. |
 | GSAP and ScrollTrigger | Animate sections as they enter the viewport. |
 | localStorage | Keeps favourites, drafts, the demo profile and visit reminders in the browser. |
 
@@ -25,6 +26,7 @@ NESTORA is a single-page real-estate discovery experience. Visitors can explore 
 5. The search utility reads supported words such as a city, BHK count, property type, budget ceiling and amenities. It filters the local array alongside the selected dropdown filters.
 6. The storage hook reads and writes browser data. Changes to favourites update the cards immediately.
 7. The EMI utility calculates a fixed-rate monthly payment using principal, monthly interest and number of months. A zero interest rate is handled by dividing principal by months.
+8. The hero text hook uses Anime.js splitText with accessible set to true. It restores the original heading on cleanup and skips the animation when reduced motion is enabled.
 
 ## User interactions
 

@@ -38,6 +38,10 @@ Ye demo interactions hain. Display name aur property drafts localStorage mein sa
 
 CSS breakpoints layout ko smaller screens ke liye adapt karte hain. Mobile menu, labelled controls, keyboard se dialog close karna aur reduced-motion preference support kiye gaye hain.
 
+### Hero heading ka accessible animation kaise work karta hai?
+
+Anime.js splitText words ko animate karta hai. accessible: true original heading ka screen-reader ke liye clone banata hai. Reduce Motion enabled ho to heading bina animation ke dikhti hai.
+
 ### Aage kya improve karoge?
 
 Listing API, database, authenticated accounts, server-side validation aur real agent scheduling add karunga. Natural-language search ke liye AI integration tab add ho sakti hai.

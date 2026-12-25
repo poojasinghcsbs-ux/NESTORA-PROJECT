@@ -1,5 +1,6 @@
 import { ArrowRight, Building2, ChevronDown, MapPin, Search, Sparkles, Wallet } from 'lucide-react';
 import { locations } from '../data/locations';
+import { useHeroTextMotion } from '../hooks/useHeroTextMotion';
 
 const heroImage = import.meta.env.BASE_URL + 'reference/hero-interior.png';
 
@@ -18,13 +19,14 @@ function FilterSelect({ label, icon: Icon, value, options, onChange }) {
 }
 
 export function Hero({ filters, onChange, onSearch }) {
+  const headingRef = useHeroTextMotion();
   const update = (key) => (value) => onChange({ ...filters, [key]: value });
   return (
     <section className="hero" id="home">
       <div className="hero-photo" aria-hidden="true"><img src={heroImage} alt="" /></div>
       <div className="hero-inner container">
         <div className="hero-copy">
-          <h1>Find a place<br />{' '}that feels like <span>home.</span></h1>
+          <h1 ref={headingRef}>Find a place<br />{' '}that feels like <span className="hero-home">home.</span></h1>
           <p>Discover, compare and explore the best properties<br className="desktop-break" /> with the power of smart search.</p>
         </div>
         <form className="hero-search" onSubmit={(event) => { event.preventDefault(); onSearch(filters); }}>
