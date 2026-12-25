@@ -1,33 +1,44 @@
 # NESTORA Project Guide
 
-## Overview
+## Purpose
 
-NESTORA is a responsive real-estate discovery front page. Visitors can browse sample Bhopal listings, search by requirements, open property details, save favourites and estimate a monthly EMI.
+NESTORA is a single-page real-estate discovery experience. Visitors can explore illustrative homes, narrow results, save a shortlist and use planning tools. The design uses warm colours, serif headings and a dark translucent navigation bar.
 
 ## Technology
 
-| Technology | Use |
+| Technology | Role |
 | --- | --- |
-| React | Renders page sections and updates search, favourites and calculator state. |
+| React | Renders components and manages interactive state. |
 | Vite | Runs the development server and builds the production bundle. |
-| JavaScript | Filters listings and calculates EMI. |
-| CSS | Styles the page and adapts it to smaller screens. |
-| GSAP and ScrollTrigger | Animate the hero and reveal sections while scrolling. |
-| Lucide React | Provides interface icons. |
-| localStorage | Remembers favourite property IDs in the current browser. |
+| JavaScript | Filters sample listings and calculates EMI. |
+| CSS | Styles the page and adapts it to desktop and mobile. |
+| Lucide React | Supplies interface icons. |
+| GSAP and ScrollTrigger | Animate sections as they enter the viewport. |
+| localStorage | Keeps favourites, drafts, the demo profile and visit reminders in the browser. |
 
-## Code flow
+## How the code works
 
-The app starts in src/main.jsx. App.jsx composes the page and owns shared state. Components in src/components render the navigation, hero, listings, modal, planning tools and footer. Sample records live in src/data/properties.js.
+1. src/main.jsx mounts the React app.
+2. src/App.jsx assembles the page and owns search, display and dialog state.
+3. Components in src/components render the navigation, hero, listings, discovery panel, locations, planning tools and footer.
+4. Sample properties and locations are defined in src/data.
+5. The search utility reads supported words such as a city, BHK count, property type, budget ceiling and amenities. It filters the local array alongside the selected dropdown filters.
+6. The storage hook reads and writes browser data. Changes to favourites update the cards immediately.
+7. The EMI utility calculates a fixed-rate monthly payment using principal, monthly interest and number of months. A zero interest rate is handled by dividing principal by months.
 
-The search reads supported terms such as a location, bedroom count, property type, price ceiling and amenities. The search utility filters the sample records in the browser. The saved homes hook stores IDs in localStorage and restores them when the page reloads.
+## User interactions
 
-The EMI utility converts the loan amount to rupees, the annual rate to a monthly rate and the tenure to months. It uses the fixed-rate formula P × r × (1 + r)^n / ((1 + r)^n - 1). When the rate is zero, it divides principal by the number of months. The result is an estimate for planning.
+- Search and location cards show matching listings. The listing section can also show all homes or saved homes.
+- A property card opens details, where users can save the home or create a visit reminder.
+- Compare Properties displays selected facts for up to three homes.
+- Estimate Your EMI recalculates as the loan amount, rate or tenure changes.
+- Login creates a local display-name profile. List a Property saves a draft locally.
+- Navigation collapses into a menu on smaller screens. Motion is reduced when the browser requests reduced motion.
 
-## Scope
+## Scope and limitations
 
-Listings and prices are illustrative. The current version has no server, database, authentication or AI provider. Search uses JavaScript rules. The page respects the browser's reduced-motion preference.
+Listings, prices and property details are illustrative. Search is rule-based and has no external AI service. Profiles are not authenticated, drafts are not published, and reminders do not contact agents. There is no backend or database. Clearing this site's browser storage removes local data. EMI results are planning estimates.
 
-## Run locally
+## Run and build
 
-Install Node.js 18 or newer, then run npm install and npm run dev in the project folder. Vite opens the local page in your browser. Use npm run build to create a production bundle.
+From the project folder, run npm install followed by npm run dev. Open the Local URL shown in the terminal. Run npm run build to create the production bundle and npm run preview to preview it. On Windows, npm.cmd can be used if PowerShell blocks npm scripts.

@@ -1,55 +1,33 @@
-import { ArrowRight, ShieldCheck, X } from 'lucide-react';
+import { ArrowRight, Heart, X } from 'lucide-react';
 import { PropertyCard } from './PropertyCard';
 
-export function FeaturedHomes({ homes, savedIds, mode, query, showAll, onToggleAll, onReset, onSave, onView }) {
-  const title = mode === 'saved' ? <>Your <em>saved homes.</em></>
-    : mode === 'search' ? <>A few places that <em>fit your search.</em></>
-      : <>Homes with <em>have a little more heart.</em></>;
-
+export function FeaturedHomes({ homes, savedIds, mode, onSave, onView, onShowAll, onReset, onSaved }) {
   return (
-    <section className="section section--featured container" id="homes">
+    <section className="featured-section container motion-section" id="properties">
       <div className="section-heading">
-        <div>
-          <p className="eyebrow">A FEW PLACES TO BEGIN</p>
-          <h2>{title}</h2>
-          <p className="section-subcopy">
-            {mode === 'saved' ? 'Your shortlist is saved in this browser.'
-              : mode === 'search' ? 'Matched against the details in our sample listings.'
-                : 'A thoughtful first look at spaces worth slowing down for.'}
-          </p>
-        </div>
+        <h2>{mode === 'saved' ? 'Your Saved Homes' : mode === 'search' ? 'Matching Properties' : 'Spaces worth discovering'}</h2>
         {mode === 'featured' ? (
-          <button className="text-link" onClick={onToggleAll}>
-            {showAll ? 'Show fewer homes' : 'Explore all homes'} <ArrowRight size={16} />
-          </button>
+          <div className="section-actions">
+            {savedIds.length > 0 && <button className="section-link" onClick={onSaved}><Heart size={15} /> Saved ({savedIds.length})</button>}
+            <button className="section-link" onClick={onShowAll}>View all properties <ArrowRight size={16} /></button>
+          </div>
         ) : (
-          <button className="text-link" onClick={onReset}>All homes <X size={15} /></button>
+          <button className="section-link" onClick={onReset}>Back to featured <X size={15} /></button>
         )}
       </div>
-      {mode === 'search' && (
-        <div className="search-result-line">
-          <span><strong>{homes.length}</strong> {homes.length === 1 ? 'match' : 'matches'} for <b>“{query || 'all homes'}”</b></span>
-          <span>Sample listing search</span>
-        </div>
-      )}
+      {mode === 'search' && <p className="results-note" role="status">{homes.length} sample {homes.length === 1 ? 'property' : 'properties'} found</p>}
       {homes.length ? (
         <div className="property-grid">
-          {homes.map((home) => (
-            <PropertyCard key={home.id} property={home} saved={savedIds.includes(home.id)} onSave={onSave} onView={onView} />
-          ))}
+          {homes.map((home) => <PropertyCard key={home.id} home={home} saved={savedIds.includes(home.id)} onSave={onSave} onView={onView} />)}
         </div>
       ) : (
         <div className="empty-state">
-          <span className="empty-state__mark">N</span>
-          <h3>{mode === 'saved' ? 'Your shortlist is empty.' : 'No sample homes matched that search.'}</h3>
-          <p>{mode === 'saved' ? 'Tap the heart on a home to save it here.' : 'Try an area, home type or detail such as “Bhopal”, “2 bed” or “balcony”.'}</p>
-          <button className="button button--outline" onClick={onReset}>See all homes <ArrowRight size={15} /></button>
+          <Heart size={24} /><h3>{mode === 'saved' ? 'No saved homes yet' : 'No matching properties'}</h3>
+          <p>{mode === 'saved' ? 'Use the heart on a property card to save it here.' : 'Try another location, budget or property type.'}</p>
+          <button className="button-dark" onClick={onReset}>Explore featured homes <ArrowRight size={15} /></button>
         </div>
       )}
-      <div className="listing-disclaimer">
-        <span><ShieldCheck size={15} /> Illustrative sample listings</span>
-        <span>Prices and details are for demo purposes.</span>
-      </div>
+      {mode === 'all' && <button className="section-link saved-shortcut" onClick={onSaved}><Heart size={15} /> View saved homes</button>}
     </section>
   );
 }

@@ -1,5 +1,7 @@
 # Sample photo sources
 
+The images in public/reference are illustrative crops from the homepage design reference supplied for this project. They are used to match the requested visual layout. The images and listings do not represent verified properties.
+
 The local images in public/images are illustrative photographs from Unsplash. They do not depict verified NESTORA listings. Source image URLs are listed below.
 
 - https://images.unsplash.com/photo-1600596542815-ffad4c1539a9

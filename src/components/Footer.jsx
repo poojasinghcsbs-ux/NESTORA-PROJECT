@@ -1,22 +1,31 @@
-import { ArrowRight } from 'lucide-react';
+import { Instagram, Linkedin, X, Youtube } from 'lucide-react';
 import { Brand } from './Navigation';
 
-export function Footer({ onExplore }) {
+export function Footer({ onExplore, onInfo }) {
+  const groups = [
+    ['Explore', [['Buy Properties', () => onExplore('Sale')], ['Rent Properties', () => onExplore('Rent')], ['Popular Locations', () => document.getElementById('locations')?.scrollIntoView({ behavior: 'smooth' })]]],
+    ['Company', [['About Us', () => onInfo('About NESTORA')], ['Careers', () => onInfo('Careers')], ['Blog', () => onInfo('Blog')]]],
+    ['Support', [['Help Center', () => onInfo('Help Center')], ['Contact Us', () => onInfo('Contact Us')], ['FAQs', () => onInfo('FAQs')]]],
+  ];
   return (
     <footer className="site-footer" id="footer">
       <div className="footer-main container">
-        <div className="footer-brand-block"><Brand /><p>A more considered way to find a place that feels like yours.</p></div>
-        <div className="footer-links">
-          <span className="eyebrow">DISCOVER</span>
-          <a href="#homes" onClick={onExplore}>Explore homes</a><a href="#why">Our approach</a><a href="#tools">Plan ahead</a>
-        </div>
-        <div className="footer-links"><span className="eyebrow">NESTORA</span><a href="#top">Back to top ↑</a><span>Demo project · Bhopal, India</span></div>
-        <div className="footer-note">
-          <span className="eyebrow">MADE FOR BETTER MOVES</span><p>Start with what matters to you. Explore from there.</p>
-          <a href="#homes" className="footer-arrow" onClick={onExplore}>Find a home <ArrowRight size={15} /></a>
-        </div>
+        <div className="footer-brand"><Brand /><p>Smart Real Estate Discovery<br />Platform</p></div>
+        {groups.map(([title, links]) => (
+          <div className="footer-group" key={title}><strong>{title}</strong>
+            {links.map(([label, action]) => <button key={label} onClick={action}>{label}</button>)}
+          </div>
+        ))}
+        <div className="footer-social"><strong>Follow Us</strong><div>
+          {[[Instagram, 'Instagram'], [Linkedin, 'LinkedIn'], [Youtube, 'YouTube'], [X, 'X']].map(([Icon, label]) => (
+            <button key={label} onClick={() => onInfo(label)} aria-label={label}><Icon size={14} /></button>
+          ))}
+        </div></div>
       </div>
-      <div className="footer-bottom container"><span>© 2026 NESTORA. Front-page demo with sample listings.</span><span>Property details and prices are illustrative.</span></div>
+      <div className="footer-bottom"><div className="container">
+        <span>© 2026 NESTORA. All rights reserved.</span>
+        <div>{['Privacy Policy', 'Terms of Service', 'Cookie Settings'].map((label) => <button key={label} onClick={() => onInfo(label)}>{label}</button>)}</div>
+      </div></div>
     </footer>
   );
 }

@@ -1,31 +1,53 @@
 # NESTORA Interview Notes
 
-## Short introduction
+## 30-second introduction
 
-NESTORA is a responsive real-estate discovery front page built with React and Vite. Visitors can search sample listings, open a property summary, save favourites in their browser and estimate a home-loan EMI. JavaScript handles the search and calculation, CSS handles responsive layouts, and GSAP with ScrollTrigger handles section animations. The current version is a front-end demo with illustrative data.
+NESTORA ek responsive real-estate discovery front-end hai jo React aur Vite se bana hai. Isme property search, filters, favourites, property details, comparison aur EMI estimate hain. Maine reusable components aur browser storage use kiya hai. Abhi listings sample data se aati hain aur search JavaScript rules se chalti hai.
 
-## Common questions
+## Recruiter questions
 
-### How does search work?
+### Project ka flow kya hai?
 
-The app reads supported terms from the search phrase and filters the local listing array. It understands sample locations, bedrooms, property types, price ceilings and selected amenities. Search uses JavaScript rules and has no AI service connected.
+React ka entry point App ko mount karta hai. App page sections aur shared state manage karta hai. User search kare to search utility sample properties filter karti hai aur React matching cards render karta hai.
 
-### How are favourites saved?
+### React aur Vite kyun?
 
-React updates the heart state immediately and stores property IDs in browser localStorage. The app restores those IDs on reload. The Saved link shows the shortlist.
+React se reusable components aur state updates manage karna easy hota hai. Vite local development server aur production build provide karta hai.
 
-### How is EMI calculated?
+### Search AI hai kya?
 
-The widget converts the annual interest rate to a monthly rate and the loan tenure to months, then applies the standard fixed-rate EMI formula. A zero interest rate is handled by dividing principal by months.
+Abhi search rule-based hai. Ye city, BHK, type, budget aur kuch amenities jaise supported words samajh kar local data filter karti hai. Koi AI API connected nahi hai.
 
-### Why use React and Vite?
+### Favourites kaise save hote hain?
 
-React keeps page sections and interactive state manageable. Vite runs a local development server and produces the production bundle.
+Heart click par property ID React state mein update hoti hai aur localStorage mein save hoti hai. Reload par browser se IDs wapas read hoti hain.
 
-### How does the page support mobile users?
+### EMI kaise calculate hoti hai?
 
-CSS breakpoints stack the layout, resize cards and expose a mobile menu. The page checks the reduced-motion preference before starting GSAP animations.
+Loan amount ko rupees mein, annual rate ko monthly rate mein aur years ko months mein convert karte hain. Fixed-rate EMI formula apply hota hai. Zero rate par principal ko months se divide karte hain.
 
-### What would you build next?
+### Compare aur visit tools kya karte hain?
 
-I would add a listing API and database, user accounts, persistent shortlists and agent workflows. I would then add server-side validation for any AI search integration.
+Compare mein up to three properties ke price, location, bedrooms aur area dikhte hain. Visit form reminder ko browser mein save karta hai. Agent ko message nahi jaata.
+
+### Login aur property listing kaise work karte hain?
+
+Ye demo interactions hain. Display name aur property drafts localStorage mein save hote hain. Real authentication, server aur publishing abhi implement nahi hain.
+
+### Mobile aur accessibility kaise handle ki?
+
+CSS breakpoints layout ko smaller screens ke liye adapt karte hain. Mobile menu, labelled controls, keyboard se dialog close karna aur reduced-motion preference support kiye gaye hain.
+
+### Aage kya improve karoge?
+
+Listing API, database, authenticated accounts, server-side validation aur real agent scheduling add karunga. Natural-language search ke liye AI integration tab add ho sakti hai.
+
+## Files to explain
+
+- src/App.jsx — page composition and shared state
+- src/components — reusable UI and dialogs
+- src/data — sample records
+- src/utils/search.js — filtering logic
+- src/utils/emi.js — EMI calculation
+- src/hooks — local storage and animation
+- src/styles — responsive styling

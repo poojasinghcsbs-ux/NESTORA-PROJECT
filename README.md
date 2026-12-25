@@ -1,44 +1,46 @@
 # NESTORA
 
-NESTORA is a responsive, single-page real-estate discovery demo built with React and Vite. It includes a hero, sample property listings, search, favourites, property details, an EMI estimator and a footer.
+A responsive real-estate discovery homepage built with React, Vite, CSS, Lucide React and GSAP. The design uses a warm interior hero and dark glass navigation.
 
 ## Run locally
 
-Install Node.js 18 or newer. In the project folder, run
+Install Node.js 18 or newer. Open the project folder in VS Code and run
 
-~~~bash
-npm install
-npm run dev
-~~~
+    npm install
+    npm run dev
 
-Vite opens the site in your default browser. If the browser does not open, use the Local URL printed in the terminal. On Windows PowerShell, use npm.cmd in place of npm if script execution is restricted.
+Open the Local URL printed by Vite. On Windows, use npm.cmd if PowerShell blocks npm scripts.
 
-To build and preview the production bundle, run
+For a production build and preview, run
 
-~~~bash
-npm run build
-npm run preview
-~~~
+    npm run build
+    npm run preview
 
-## Project structure
+## Features
 
-~~~text
-src/
-  components/     Page sections, cards, navigation and modal
-  data/           Illustrative property listings
-  hooks/          Saved homes and GSAP motion
-  styles/         Responsive styles grouped by section
-  utils/          Search and EMI calculations
-  App.jsx         Page composition and shared state
-  main.jsx        React entry point
-  styles.css      Stylesheet imports
-public/
-  images/         Local sample photography
-  favicon.svg     Site icon
-~~~
+- Browse featured homes and search by location, budget, type and supported phrases.
+- Open property details, save favourites and compare up to three homes.
+- Explore Bhopal, Indore and Pune, estimate EMI and save a visit reminder.
+- Create a local demo profile and save a property draft.
 
-## Current scope
+## Structure
 
-Search uses JavaScript rules against the sample data. Favourites stay in the current browser. The EMI calculator provides a planning estimate. The demo has no backend, database, authentication or AI provider.
+    src/
+      components/   Navigation, hero, cards, sections, footer and dialogs
+      data/         Sample properties and locations
+      hooks/        Browser storage and page animation
+      styles/       Section styles and responsive breakpoints
+      utils/        Search filtering and EMI calculation
+      App.jsx       Shared state and page composition
+      main.jsx      React entry point
+      styles.css    Style imports
+    public/
+      reference/    Illustrative crops from the supplied design reference
+      images/       Local sample photographs
+    docs/           Project guide, interview notes and photo sources
 
-Photos are stored locally so the page can display them without an external image service. See [photo sources](docs/PHOTO_SOURCES.md), the [project guide](docs/PROJECT_GUIDE.md) and [interview notes](docs/RECRUITER_QA.md).
+## Scope
+
+This is a front-end portfolio demo. Listings and prices are illustrative. Search uses JavaScript rules, and favourites, profile, drafts and reminders stay in the current browser. There is no backend, authentication service, live listing feed or AI provider. Visit reminders do not contact an agent.
+
+See docs/PROJECT_GUIDE.md and docs/RECRUITER_QA.md for implementation details.

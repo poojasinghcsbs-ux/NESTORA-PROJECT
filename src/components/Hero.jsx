@@ -1,60 +1,47 @@
-import { ArrowUpRight, MoveRight, Search, Sparkles } from 'lucide-react';
-import { findProperty } from '../data/properties';
+import { ArrowRight, Building2, ChevronDown, MapPin, Search, Sparkles, Wallet } from 'lucide-react';
+import { locations } from '../data/locations';
 
-export function Hero({ query, onQueryChange, onSearch }) {
-  const submit = (event) => {
-    event.preventDefault();
-    onSearch();
-  };
+const heroImage = import.meta.env.BASE_URL + 'reference/hero-interior.png';
 
+function FilterSelect({ label, icon: Icon, value, options, onChange }) {
   return (
-    <section className="hero" id="top">
+    <label className="search-select">
+      <Icon size={19} strokeWidth={1.8} />
+      <span><strong>{label}</strong><span className="select-value">
+        <select value={value} onChange={(event) => onChange(event.target.value)} aria-label={label}>
+          {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
+        </select>
+        <ChevronDown size={13} />
+      </span></span>
+    </label>
+  );
+}
+
+export function Hero({ filters, onChange, onSearch }) {
+  const update = (key) => (value) => onChange({ ...filters, [key]: value });
+  return (
+    <section className="hero" id="home">
+      <div className="hero-photo" aria-hidden="true"><img src={heroImage} alt="" /></div>
       <div className="hero-inner container">
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow"><span className="eyebrow-dot" /> A MORE CONSIDERED WAY HOME</p>
-          <h1>Find a place<br /><em>that feels like yours.</em></h1>
-          <p className="hero-lede">
-            The right home is more than a search result. Tell us what matters, and explore spaces that make room for your life.
-          </p>
-          <form className="smart-search" onSubmit={submit}>
-            <label className="smart-search__input-wrap">
-              <Search className="smart-search__icon" size={19} />
-              <input
-                aria-label="Search by area or home requirements"
-                value={query}
-                onChange={(event) => onQueryChange(event.target.value)}
-                placeholder="Try “2 bed home in Bhopal under ₹60 lakh”"
-              />
-              <span className="search-hint"><Sparkles size={13} /> Search by words</span>
-            </label>
-            <button type="submit" className="button button--dark">Find homes <ArrowUpRight size={16} /></button>
-          </form>
-          <div className="hero-proof">
-            <div className="avatar-stack" aria-hidden="true"><span>N</span><span>H</span><span>B</span></div>
-            <span>Explore sample homes in <strong>Bhopal.</strong></span>
-            <span className="proof-divider" />
-            <span className="proof-rating">NESTORA <small>property discovery</small></span>
-          </div>
+          <h1>Find a place<br />that feels like <span>home.</span></h1>
+          <p>Discover, compare and explore the best properties<br className="desktop-break" /> with the power of smart search.</p>
         </div>
-        <div className="hero-visual">
-          <div className="hero-photo-frame">
-            <img src={findProperty('nest-108').image} alt="Warm modern living room" />
-          </div>
-          <div className="hero-image-caption">
-            <span className="caption-mark"><span /></span>
-            <span><strong>Room to slow down.</strong><small>Featured sample home</small></span>
-            <span className="caption-arrow"><ArrowUpRight size={18} /></span>
-          </div>
-          <div className="hero-float-note">
-            <span className="float-note-icon"><Sparkles size={16} /></span>
-            <span><strong>Search your way</strong><small>Simple words work beautifully</small></span>
-          </div>
-          <div className="hero-orbit hero-orbit--one" />
-          <div className="hero-orbit hero-orbit--two" />
-        </div>
-        <div className="hero-side-note"><span>01</span> FIND YOUR PLACE <span className="hero-side-line" /></div>
+        <form className="hero-search" onSubmit={(event) => { event.preventDefault(); onSearch(filters); }}>
+          <div className="search-label"><Sparkles size={15} /> Smart Search</div>
+          <label className="search-text">
+            <Search size={19} strokeWidth={1.8} />
+            <input value={filters.query} onChange={(event) => update('query')(event.target.value)} placeholder="Describe your ideal home..." aria-label="Describe your ideal home" />
+          </label>
+          <FilterSelect label="Location" icon={MapPin} value={filters.city} onChange={update('city')}
+            options={[[ '', 'Any Location' ], ...locations.map(({ city }) => [city, city])]} />
+          <FilterSelect label="Budget" icon={Wallet} value={filters.budget} onChange={update('budget')}
+            options={[[ '', 'Any Budget' ], ['under50', 'Under ₹50 L'], ['50to100', '₹50 L – ₹1 Cr'], ['over100', 'Above ₹1 Cr'], ['rent35', 'Rent under ₹35k']]} />
+          <FilterSelect label="Property Type" icon={Building2} value={filters.type} onChange={update('type')}
+            options={[[ '', 'Any' ], ...['Apartment', 'Villa', 'House', 'Studio'].map((type) => [type, type])]} />
+          <button className="search-submit" type="submit">Find My Home <ArrowRight size={17} /></button>
+        </form>
       </div>
-      <div className="hero-bottom container"><span>DESIGNED AROUND REAL LIFE</span><MoveRight size={18} /><span>BHOPAL · INDIA</span></div>
     </section>
   );
 }
