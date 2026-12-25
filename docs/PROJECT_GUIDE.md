@@ -26,7 +26,7 @@ NESTORA is a single-page real-estate discovery experience. Visitors can explore 
 5. The search utility reads supported words such as a city, BHK count, property type, budget ceiling and amenities. It filters the local array alongside the selected dropdown filters.
 6. The storage hook reads and writes browser data. Changes to favourites update the cards immediately.
 7. The EMI utility calculates a fixed-rate monthly payment using principal, monthly interest and number of months. A zero interest rate is handled by dividing principal by months.
-8. The hero text hook uses Anime.js splitText with accessible set to true. It restores the original heading on cleanup and skips the animation when reduced motion is enabled.
+8. The hero text hook uses Anime.js splitText with accessible set to true. An IntersectionObserver replays the staggered word highlight whenever the heading returns to view. The original text is restored on cleanup, and reduced motion skips the animation.
 
 ## User interactions
 

@@ -9,38 +9,48 @@ export function useHeroTextMotion() {
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let split;
     let animation;
+    let observer;
+    let visible = false;
 
     const update = () => {
+      observer?.disconnect();
       split?.revert();
+      observer = undefined;
       split = undefined;
       animation = undefined;
+      visible = false;
       if (preference.matches || !headingRef.current || !('ResizeObserver' in window)) return;
 
       split = splitText(headingRef.current, { words: true, accessible: true });
       split.addEffect(({ words }) => {
         animation = animate(words, {
-          y: [20, 0],
-          rotateX: [-45, 0],
-          duration: 750,
-          delay: stagger(85),
-          ease: 'out(3)',
+          y: [7, 0],
+          color: ['#402b20', '#12627e', '#402b20'],
+          duration: 850,
+          delay: stagger(95),
+          ease: 'inOut(3)',
+          autoplay: false,
         });
         return animation;
       });
-    };
 
-    const replayHomeHeading = (event) => {
-      if (event.target instanceof Element && event.target.closest('a[href="#home"]')) {
+      if (!('IntersectionObserver' in window)) {
         animation?.restart();
+        return;
       }
+      observer = new IntersectionObserver(([entry]) => {
+        const inView = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+        if (inView && !visible) animation?.restart();
+        visible = inView;
+      }, { threshold: 0.2 });
+      observer.observe(headingRef.current);
     };
 
     update();
     preference.addEventListener('change', update);
-    document.addEventListener('click', replayHomeHeading);
     return () => {
       preference.removeEventListener('change', update);
-      document.removeEventListener('click', replayHomeHeading);
+      observer?.disconnect();
       split?.revert();
     };
   }, []);
