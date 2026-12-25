@@ -1,7 +1,7 @@
 import { ArrowRight, Building2, ChevronDown, MapPin, Search, Sparkles, Wallet } from 'lucide-react';
 import { locations } from '../data/locations';
 
-const heroImage = import.meta.env.BASE_URL + 'reference/hero-interior.png';
+const heroImage = import.meta.env.BASE_URL + 'images/photo-1600566753190-17f0baa2a6c3.jpg';
 
 function FilterSelect({ label, icon: Icon, value, options, onChange }) {
   return (
@@ -24,7 +24,7 @@ export function Hero({ filters, onChange, onSearch }) {
       <div className="hero-photo" aria-hidden="true"><img src={heroImage} alt="" /></div>
       <div className="hero-inner container">
         <div className="hero-copy">
-          <h1>Find a place<br />that feels like <span>home.</span></h1>
+          <h1>Find a place<br /><em>that feels like home.</em></h1>
           <p>Discover, compare and explore the best properties<br className="desktop-break" /> with the power of smart search.</p>
         </div>
         <form className="hero-search" onSubmit={(event) => { event.preventDefault(); onSearch(filters); }}>
